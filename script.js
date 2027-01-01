@@ -131,9 +131,6 @@ dateElement.textContent = today.toLocaleDateString("en-US", {
 // =================================
 // TRAVELLY INTERACTIVE GLOBE
 // =================================
-// =================================
-// TRAVELLY INTERACTIVE GLOBE
-// =================================
 
 function initializeTravelGlobe() {
 
