@@ -270,3 +270,8 @@ if (document.readyState === "loading") {
 } else {
     initializeTravelGlobe();
 }
+console.log("TRAVELLY TEST");
+
+console.log("Globe library:", typeof Globe);
+
+console.log("Globe container:", document.getElementById("globeViz"));
