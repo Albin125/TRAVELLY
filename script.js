@@ -1,4 +1,4 @@
-alert("TRAVELLY SCRIPT FUNGERAR");
+console.log("Globe library status:", typeof Globe);
 const sidebar = document.getElementById("sidebar");
 
 const dashboardPage = document.getElementById("dashboardPage");
