@@ -1337,3 +1337,165 @@ body {
     }
 
 }
+/* TRAVEL GLOBE */
+
+.travel-globe-section {
+    padding: 45px 5%;
+    width: 100%;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.section-subtitle {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #A85E45;
+    font-weight: 600;
+}
+
+.section-header h2 {
+    font-size: 28px;
+    color: #49352D;
+    margin: 8px 0;
+}
+
+.section-header p {
+    color: #88796F;
+    font-size: 14px;
+}
+
+.places-counter {
+    background: #F0E7DC;
+    padding: 10px 16px;
+    border-radius: 30px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #49352D;
+}
+
+.globe-card {
+    position: relative;
+    width: 100%;
+    height: 550px;
+    background: #142B38;
+    border-radius: 24px;
+    overflow: hidden;
+}
+
+#globeViz {
+    width: 100%;
+    height: 100%;
+}
+
+#globeViz canvas {
+    display: block;
+}
+
+.globe-overlay {
+    position: absolute;
+    bottom: 30px;
+    left: 30px;
+    pointer-events: none;
+    color: white;
+    z-index: 2;
+}
+
+.globe-overlay span {
+    font-size: 10px;
+    letter-spacing: 3px;
+    opacity: 0.8;
+}
+
+.globe-overlay h3 {
+    font-size: 25px;
+    margin: 8px 0;
+}
+
+.globe-overlay p {
+    font-size: 13px;
+    opacity: 0.8;
+}
+
+.add-place-container {
+    margin-top: 30px;
+    padding: 25px;
+    background: #FCF9F4;
+    border-radius: 20px;
+}
+
+.add-place-container h3 {
+    color: #49352D;
+    margin-bottom: 20px;
+}
+
+.place-form {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.place-form input {
+    flex: 1;
+    min-width: 130px;
+    padding: 14px;
+    border: 1px solid #E5DCD1;
+    border-radius: 10px;
+    background: white;
+    font-size: 13px;
+}
+
+.place-form button {
+    background: #A85E45;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 14px 22px;
+    cursor: pointer;
+}
+
+.place-form button:hover {
+    background: #874832;
+}
+
+.visited-place {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid #EAE1D8;
+    color: #49352D;
+    font-size: 14px;
+}
+
+.remove-place {
+    border: none;
+    background: transparent;
+    color: #A85E45;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+
+    .globe-card {
+        height: 400px;
+    }
+
+    .section-header h2 {
+        font-size: 22px;
+    }
+
+    .place-form {
+        flex-direction: column;
+    }
+
+    .place-form input,
+    .place-form button {
+        width: 100%;
+    }
+
+}
