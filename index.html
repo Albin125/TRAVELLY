@@ -195,51 +195,74 @@
                 </section>
 
 
-                <!-- MAP -->
-                <section class="card map-card">
+               <!-- TRAVEL GLOBE -->
+<section class="travel-globe-section">
 
-                    <div class="section-heading">
-                        <div>
-                            <span class="eyebrow">YOUR TRAVEL WORLD</span>
-                            <h3>Travel Map</h3>
-                        </div>
+    <div class="section-header">
+        <div>
+            <span class="section-subtitle">YOUR JOURNEY</span>
+            <h2>Places You've Been</h2>
+            <p>Explore the world and revisit your memories.</p>
+        </div>
 
-                        <button class="more-button" onclick="showMessage('Travel Map — Development in progress.')">•••</button>
-                    </div>
+        <span class="places-counter" id="placesCounter">
+            0 PLACES
+        </span>
+    </div>
 
-                    <div class="map-placeholder">
-                        <div class="map-grid"></div>
+    <div class="globe-card">
 
-                        <div class="map-pin pin-one">●</div>
-                        <div class="map-pin pin-two">●</div>
-                        <div class="map-pin pin-three">●</div>
+        <div id="globeViz"></div>
 
-                        <div class="map-label label-one">Europe</div>
-                        <div class="map-label label-two">Asia</div>
-                        <div class="map-label label-three">America</div>
+        <div class="globe-overlay">
+            <span>✦ YOUR WORLD</span>
+            <h3>Explore your journey.</h3>
+            <p>Every destination tells a story.</p>
+        </div>
 
-                        <div class="map-caption">
-                            <span class="map-dot"></span>
-                            Your travel destinations
-                        </div>
-                    </div>
+    </div>
 
-                    <div class="map-footer">
-                        <div>
-                            <strong>0</strong>
-                            <span>Countries visited</span>
-                        </div>
+    <div class="add-place-container">
 
-                        <div>
-                            <strong>1</strong>
-                            <span>Upcoming destination</span>
-                        </div>
-                    </div>
+        <h3>Add a visited place</h3>
 
-                </section>
+        <div class="place-form">
 
-            </div>
+            <input
+                type="text"
+                id="placeName"
+                placeholder="City or destination"
+            >
 
+            <input
+                type="number"
+                id="placeLat"
+                placeholder="Latitude"
+                step="any"
+                min="-90"
+                max="90"
+            >
+
+            <input
+                type="number"
+                id="placeLng"
+                placeholder="Longitude"
+                step="any"
+                min="-180"
+                max="180"
+            >
+
+            <button id="addPlaceBtn">
+                + Add place
+            </button>
+
+        </div>
+
+        <div id="visitedPlacesList"></div>
+
+    </div>
+
+</section>
 
             <!-- EXPLORE DESTINATIONS -->
             <section class="destinations-section">
