@@ -158,7 +158,9 @@ function initializeTravelGlobe() {
     let visitedPlaces = JSON.parse(
         localStorage.getItem("travellyPlaces") || "[]"
     );
-
+console.log("Globe width:", globeElement.clientWidth);
+console.log("Globe height:", globeElement.clientHeight);
+console.log("Globe library:", typeof Globe);
     const globe = Globe()(globeElement)
         .globeImageUrl(
             "https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg"
