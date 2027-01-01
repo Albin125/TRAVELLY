@@ -10,8 +10,21 @@ const menuToggle = document.getElementById("menuToggle");
 
 // SIDEBAR MOBILE MENU
 
-menuToggle.addEventListener("click", () => {
+menuToggle.addEventListener("click", (event) => {
+    event.stopPropagation();
     sidebar.classList.toggle("open");
+});
+
+document.addEventListener("click", (event) => {
+
+    if (
+        sidebar.classList.contains("open") &&
+        !sidebar.contains(event.target) &&
+        !menuToggle.contains(event.target)
+    ) {
+        sidebar.classList.remove("open");
+    }
+
 });
 
 
