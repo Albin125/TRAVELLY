@@ -131,12 +131,32 @@ dateElement.textContent = today.toLocaleDateString("en-US", {
 // =================================
 // TRAVELLY INTERACTIVE GLOBE
 // =================================
+// =================================
+// TRAVELLY INTERACTIVE GLOBE
+// =================================
 
-document.addEventListener("DOMContentLoaded", function () {
+function initializeTravelGlobe() {
 
     const globeElement = document.getElementById("globeViz");
 
-    if (!globeElement || typeof Globe === "undefined") return;
+    if (!globeElement) {
+        console.error("Travelly: Globe container missing.");
+        return;
+    }
+
+    if (typeof Globe === "undefined") {
+        console.error("Travelly: Globe library not loaded.");
+        return;
+    }
+
+    const counter = document.getElementById("placesCounter");
+    const list = document.getElementById("visitedPlacesList");
+    const addButton = document.getElementById("addPlaceBtn");
+
+    if (!counter || !list || !addButton) {
+        console.error("Travelly: Required globe elements missing.");
+        return;
+    }
 
     let visitedPlaces = JSON.parse(
         localStorage.getItem("travellyPlaces") || "[]"
@@ -150,8 +170,6 @@ document.addEventListener("DOMContentLoaded", function () {
         .showAtmosphere(true)
         .atmosphereColor("#8AB8D0")
         .atmosphereAltitude(0.15)
-
-        // LOCATION MARKERS
         .pointsData(visitedPlaces)
         .pointLat(d => d.lat)
         .pointLng(d => d.lng)
@@ -160,12 +178,10 @@ document.addEventListener("DOMContentLoaded", function () {
         .pointRadius(0.45)
         .pointLabel(d => d.name);
 
-    // GLOBE MOVEMENT
     globe.controls().autoRotate = true;
     globe.controls().autoRotateSpeed = 0.5;
     globe.controls().enableZoom = true;
 
-    // RESPONSIVE SIZE
     function resizeGlobe() {
         globe.width(globeElement.clientWidth);
         globe.height(globeElement.clientHeight);
@@ -175,8 +191,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     window.addEventListener("resize", resizeGlobe);
 
-
-    // UPDATE PLACES
     function updatePlaces() {
 
         globe.pointsData(visitedPlaces);
@@ -186,17 +200,13 @@ document.addEventListener("DOMContentLoaded", function () {
             JSON.stringify(visitedPlaces)
         );
 
-        document.getElementById("placesCounter").textContent =
-            visitedPlaces.length + " PLACES";
-
-        const list = document.getElementById("visitedPlacesList");
+        counter.textContent = visitedPlaces.length + " PLACES";
 
         list.innerHTML = "";
 
         visitedPlaces.forEach((place, index) => {
 
             const item = document.createElement("div");
-
             item.className = "visited-place";
 
             const name = document.createElement("span");
@@ -206,7 +216,7 @@ document.addEventListener("DOMContentLoaded", function () {
             remove.className = "remove-place";
             remove.textContent = "Remove";
 
-            remove.addEventListener("click", function () {
+            remove.addEventListener("click", () => {
                 visitedPlaces.splice(index, 1);
                 updatePlaces();
             });
@@ -217,51 +227,46 @@ document.addEventListener("DOMContentLoaded", function () {
             list.appendChild(item);
 
         });
-
     }
 
+    addButton.addEventListener("click", function () {
 
-    // ADD NEW DESTINATION
-    document.getElementById("addPlaceBtn")
-        .addEventListener("click", function () {
+        const name = document.getElementById("placeName").value.trim();
+        const latValue = document.getElementById("placeLat").value;
+        const lngValue = document.getElementById("placeLng").value;
 
-            const name = document.getElementById("placeName").value.trim();
+        const lat = Number(latValue);
+        const lng = Number(lngValue);
 
-            const lat = Number(
-                document.getElementById("placeLat").value
-            );
+        if (
+            !name ||
+            latValue === "" ||
+            lngValue === "" ||
+            !Number.isFinite(lat) ||
+            !Number.isFinite(lng) ||
+            lat < -90 || lat > 90 ||
+            lng < -180 || lng > 180
+        ) {
+            alert("Please enter a valid destination and coordinates.");
+            return;
+        }
 
-            const lng = Number(
-                document.getElementById("placeLng").value
-            );
+        visitedPlaces.push({ name, lat, lng });
 
-            if (
-                !name ||
-                document.getElementById("placeLat").value === "" ||
-                document.getElementById("placeLng").value === "" ||
-                !Number.isFinite(lat) ||
-                !Number.isFinite(lng) ||
-                lat < -90 || lat > 90 ||
-                lng < -180 || lng > 180
-            ) {
-                alert("Please enter a valid destination and coordinates.");
-                return;
-            }
+        document.getElementById("placeName").value = "";
+        document.getElementById("placeLat").value = "";
+        document.getElementById("placeLng").value = "";
 
-            visitedPlaces.push({
-                name: name,
-                lat: lat,
-                lng: lng
-            });
-
-            document.getElementById("placeName").value = "";
-            document.getElementById("placeLat").value = "";
-            document.getElementById("placeLng").value = "";
-
-            updatePlaces();
-
-        });
+        updatePlaces();
+    });
 
     updatePlaces();
 
-});
+    console.log("Travelly Globe successfully initialized!");
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initializeTravelGlobe);
+} else {
+    initializeTravelGlobe();
+}
