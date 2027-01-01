@@ -1,3 +1,4 @@
+alert("TRAVELLY SCRIPT FUNGERAR");
 const sidebar = document.getElementById("sidebar");
 
 const dashboardPage = document.getElementById("dashboardPage");
